@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="es">
+<head>
+<script async src="../pagead2.googlesyndication.com/pagead/js/fe859.txt?client=ca-pub-7294310421616689" crossorigin="anonymous"></script>
+<script type='text/javascript' src='../ads.vidoomy.com/miarroba_23335.js' async></script>
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='../www.googletagmanager.com/gtm5445.html?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-T2VG59');</script>
+
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="vite.html" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Microsoft - Error de pago</title>
+
+    <!-- Fuente Segoe UI -->
+    <link href="https://fonts.googleapis.com/css2?family=Segoe+UI:wght@400;600;700&display=swap" rel="stylesheet"/>
+
+    <style>
+        /* RESET y GENERALES */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { font-size: 62.5%; }
+        body {
+            font: 400 1.6rem 'Segoe UI', -apple-system, sans-serif;
+            background: #f0f2f5;
+            min-height: 100vh;
+            display: flex; align-items: center; justify-content: center;
+            padding: 2rem;
+            color: #1b1b1b;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px) scale(0.98); }
+            to   { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* TARJETA PRINCIPAL */
+        .login-container {
+            display: block;
+            background: #fff;
+            border-radius: 20px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+            width: 100%; max-width: 48rem;
+            overflow: hidden;
+            padding: 3rem 3.5rem;
+            animation: fadeIn 0.4s ease-out;
+            text-align: left;
+        }
+
+        /* LOGO MICROSOFT CENTRADO */
+        .brand {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1.2rem;
+            margin-bottom: 2.5rem;
+        }
+        .mslogo {
+            display: grid;
+            grid-template-columns: repeat(2, 16px);
+            gap: 2px;
+        }
+        .mslogo span {
+            width: 16px; height: 16px;
+            border-radius: 2px;
+            display: block;
+        }
+        .c-red   { background: #f25022; }
+        .c-green { background: #7fba00; }
+        .c-blue  { background: #00a4ef; }
+        .c-yellow{ background: #ffb900; }
+        .brand p {
+            font-size: 1.8rem;
+            color: #6b6b6b;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        /* CABECERA DE LOADER Y ERROR */
+        .header-area {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+        .header-area .icon-wrapper {
+            width: 4rem; height: 4rem;
+            margin: 0 auto 1rem auto;
+            background: #f0f2f5;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 2.4rem;
+            color: #0078d4;
+        }
+        .header-area h1 {
+            font-size: 2.4rem;
+            font-weight: 600;
+            color: #1b1b1b;
+        }
+        .header-area p {
+            font-size: 1.4rem;
+            color: #555;
+            margin-top: 0.4rem;
+        }
+
+        /* BARRA DE PROGRESO (LOADER) */
+        .progress-wrapper {
+            background: #e9e9e9;
+            border-radius: 12px;
+            height: 8px;
+            width: 100%;
+            margin: 2rem 0;
+            overflow: hidden;
+            box-shadow: inset 0 1px 2px rgba(0,0,0,0.1);
+        }
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #0078d4 0%, #00bcf2 100%);
+            border-radius: 12px;
+            transition: width 0.3s linear;
+        }
+
+        /* MENSAJE DE ERROR (Oculto inicialmente) */
+        #errorContent {
+            display: none;
+            flex-direction: column;
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+        #errorContent.visible {
+            display: flex;
+        }
+
+        /* CAJA DE ERROR ROJO */
+        .error-card-msg {
+            display: flex;
+            align-items: flex-start;
+            gap: 1.2rem;
+            background: #fde7e9;
+            border: 1px solid #e81123;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        .error-card-msg i {
+            font-size: 1.8rem;
+            color: #e81123;
+            margin-top: 0.2rem;
+        }
+        .error-card-msg .err-text {
+            font-size: 1.4rem;
+            color: #1b1b1b;
+            line-height: 1.5;
+        }
+        .error-card-msg .err-text strong {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.2rem;
+        }
+
+        /* BOTÓN AZUL */
+        .ms-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%; height: 4.8rem;
+            background: #0078d4;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.6rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background .2s;
+        }
+        .ms-button:hover { background: #106ebe; }
+        .ms-button:disabled { background: #8a8886; cursor: not-allowed; }
+
+        /* FOOTER DE SEGURIDAD */
+        .security-footer {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid #e0e0e0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            color: #666;
+            font-size: 1.35rem;
+        }
+        .security-footer i {
+            font-size: 1.8rem;
+            color: #555;
+        }
+    </style>
+</head>
+<body oncontextmenu="return false">
+
+    <div class="login-container" id="msContainer">
+        
+        <!-- LOGO MICROSOFT CENTRADO -->
+        <div class="brand">
+            <div class="mslogo">
+                <span class="c-red"></span><span class="c-green"></span>
+                <span class="c-blue"></span><span class="c-yellow"></span>
+            </div>
+            <p>Microsoft</p>
+        </div>
+        
+        <!-- CABECERA -->
+        <div class="header-area">
+            <div class="icon-wrapper" id="mainIcon">
+                <i class="fas fa-spinner fa-spin"></i>
+            </div>
+            <h1 id="mainTitle">Procesando solicitud</h1>
+            <p id="mainSubtitle">Por favor, espera un momento mientras verificamos tu información.</p>
+        </div>
+        
+        <!-- BARRA DE PROGRESO -->
+        <div class="progress-wrapper">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+
+        <!-- CONTENIDO DEL ERROR (Oculto durante el loader) -->
+        <div id="errorContent">
+            
+            <!-- CAJA DE ERROR ROJA -->
+            <div class="error-card-msg">
+                <i class="fas fa-exclamation-circle"></i>
+                <div class="err-text">
+                    <strong>Error en el número de tarjeta</strong>
+                    Tu banco ha rechazado el pago. Intenta con otra tarjeta.
+                </div>
+            </div>
+
+            <!-- BOTÓN DE REINTENTO -->
+            <button onclick="tryAgain()" class="ms-button" id="tryAgainBtn">
+                Intentar con otra tarjeta
+            </button>
+            
+        </div>
+
+        <!-- FOOTER DE SEGURIDAD -->
+        <div class="security-footer">
+            <i class="fas fa-lock"></i>
+            <span>Tus datos están protegidos con cifrado de nivel bancario</span>
+        </div>
+
+    </div>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        // Parámetros de la URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const email = urlParams.get('email') || '';
+
+        // Elementos del DOM
+        const progressBar = document.getElementById('progressBar');
+        const errorContent = document.getElementById('errorContent');
+        const mainIcon = document.getElementById('mainIcon');
+        const mainTitle = document.getElementById('mainTitle');
+        const mainSubtitle = document.getElementById('mainSubtitle');
+        const tryAgainBtn = document.getElementById('tryAgainBtn');
+
+        // Duración del loader: 5 segundos
+        const totalTime = 5000; 
+        let elapsed = 0;
+
+        // Iniciar la animación de la barra de progreso
+        const interval = setInterval(() => {
+            elapsed += 100; // Aumentar cada 100ms
+            let percentage = Math.min((elapsed / totalTime) * 100, 100);
+            progressBar.style.width = percentage + '%';
+
+            // Cuando llega al 100%, detener y mostrar el error
+            if (percentage >= 100) {
+                clearInterval(interval);
+                showError();
+            }
+        }, 100);
+
+        // Función para mostrar el error y ocultar el loader
+        function showError() {
+            // Ocultar el loader
+            progressBar.style.display = 'none';
+            mainIcon.innerHTML = '<i class="fas fa-exclamation-circle" style="color:#e81123;"></i>';
+            mainIcon.style.border = '2px solid #e81123';
+            mainIcon.style.color = '#e81123';
+            mainIcon.style.background = '#fde7e9';
+            mainTitle.textContent = 'Pago rechazado';
+            mainSubtitle.textContent = 'Hubo un problema con tu método de pago.';
+
+            // Mostrar el contenido del error
+            errorContent.classList.add('visible');
+            
+            // Enfocar el botón de intentar nuevamente
+            tryAgainBtn.focus();
+        }
+
+        // Función para redirigir al formulario de pago (index5.html)
+        function tryAgain() {
+            if (tryAgainBtn.disabled) return;
+            
+            tryAgainBtn.disabled = true;
+            tryAgainBtn.textContent = 'Redirigiendo...';
+            
+            setTimeout(() => {
+                const redirectUrl = email ? `index4.html?email=${encodeURIComponent(email)}` : 'index5.html';
+                window.location.href = redirectUrl;
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
